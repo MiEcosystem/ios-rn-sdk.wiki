@@ -34,6 +34,21 @@
 ### 怎样判断设备离线
 > 云端服务器一段时间内收不到设备的心跳包，即判定设备离线。插件中没有实时API来判断是否处于在线还是离线状态，用getDevicePropertyFromMemCache方法获取device的isOnline属性，只能判断在进入插件时设备的状态，之后这个值是不会更新的。插件判断设备在线还是离线，可以用与服务器类似的方法，一段时间内，设备轮询状态一直返回失败，就可以认为设备离线了。
 
+### 设备属性
+> 除了MHPluginSDK提供的一些设备属性，插件还可以通过getDevicePropertyFromMemCache这个接口获取一些额外的设备属性，包括：
+
+    NSString* mac;            //设备的mac地址                 
+    NSString* version;        //设备当前固件版本 
+    double longitude;         //上次绑定时的经度
+    double latitude;          //上次绑定时的纬度
+    NSString* name;           //设备名称，用户可以修改
+    NSString* model;          //设备类别标识，如插座、摄像头
+    NSString* parent_id;      //父设备的ID
+    NSString* parent_model;   //父设备的Model
+    BOOL isOnline;            //设备是否在线（是否通电）
+    BOOL adminFlag;           //是否被绑定
+    BOOL shareFlag;           //是否已分享
+
 ## 插件的测试和发布流程
 ### 设备重置说明页面如何制作
 > 这个页面是个H5，目前不能自动生成，需要设计师人工审核。如果产品有对应的小米智能家庭的PM对接，请联系PM。否则请联系小米智能家庭的工作人员。需要提供文案和图片（图片的规格是 1080x1725）。
