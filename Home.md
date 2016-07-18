@@ -23,13 +23,16 @@
 > 插件在本地调试时是从服务器实时获取图片资源，地址是"http"开头的网络地址；而在上线后（或白名单测试时），则会被下载到手机上，此时图片地址为本地路径。插件SDK通过MHPluginSDK.basePath自动做两者的适配。插件代码通过 this.props.app.sourceOfImage 或 this.props.app.pathForResource 方法来获得适配好的 source 或路径，用于 Image 控件的加载。如果想要使用 require 的方式用相对路径来加载图片资源，由于 require 只支持常量字符串，需要使用 MHPluginSDK.devMode 来判断当前是否处于调试模式下，然后做区分。调试模式下，图片资源存储在插件根目录的Resources目录下，相对路径一般为"../Resources/xxx.png"；而线上模式下，图片资源与jsbundle在同一目录下，相对路径一般为"./xxx.png"
 
 ### RNChart怎样使用
->SDK中集成了0.1.4和1.0.6beta（纯js）两个版本的RNChart库，使用方法不同，请参见library文档的部分
+> SDK中集成了0.1.4和1.0.6beta（纯js）两个版本的RNChart库，使用方法不同，请参见library文档的部分
 
     //0.1.4
     import 'RNChart' from 'react-native-chart'
 
      <RNChart style={styles.chart} chartData={this.state.chartData} verticalGridStep={5} xLabels={this.state.xLabels} chartTitle="" chartFontSize ={22} xAxisTitle ="" yAxisTitle ="" showGrid={true} showUnit={true} showYAxisLabels={true} labelFontSize={14} tightBounds={false} onTouchEnd ={this._onTouchEnd}>
      </RNChart>
+
+### 怎样判断设备离线
+> 云端服务器一段时间内收不到设备的心跳包，即判定设备离线。插件中没有实时API来判断是否处于在线还是离线状态，用getDevicePropertyFromMemCache方法获取device的isOnline属性，只能判断在进入插件时设备的状态，之后这个值是不会更新的。插件判断设备在线还是离线，可以用与服务器类似的方法，一段时间内，设备轮询状态一直返回失败，就可以认为设备离线了。
 
 ## 插件的测试和发布流程
 ### 设备重置说明页面如何制作
