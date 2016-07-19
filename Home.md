@@ -32,7 +32,7 @@
      </RNChart>
 
 ### 怎样判断设备离线
-> 云端服务器一段时间内收不到设备的心跳包，即判定设备离线。插件中没有实时API来判断是否处于在线还是离线状态，用getDevicePropertyFromMemCache方法获取device的isOnline属性，只能判断在进入插件时设备的状态，之后这个值是不会更新的。插件判断设备在线还是离线，可以用与服务器类似的方法，一段时间内，设备轮询状态一直返回失败，就可以认为设备离线了。
+> 云端服务器一段时间内收不到设备的心跳包，即判定设备离线。插件中没有实时API来判断是否处于在线还是离线状态，用getDevicePropertyFromMemCache方法获取device的isOnline属性，只能判断在进入插件时设备的状态，之后这个值是不会更新的。插件判断设备在线还是离线，可以用与服务器类似的方法，一段时间内(设定一个timer），设备轮询状态一直没有返回（有返回时重置timer），就可以认为设备离线了。
 
 ### 页面切换动画怎样取消
 >[参见react native github](https://github.com/facebook/react-native/issues/1953)
