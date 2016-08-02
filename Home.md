@@ -41,6 +41,11 @@
 ### 页面切换动画怎样取消
 >[参见react native github](https://github.com/facebook/react-native/issues/1953)
 
+### 页面怎样切换横竖屏？
+> 1. 使用react-native-orientation库处理转屏，参见转屏demo插件
+> 2. 需要横竖屏切换的页面需要`Modal`容器作为最顶层视图
+> 3. 退出具有横竖屏操作的页面前请还原横竖屏设置为竖屏：`Orientation.lockToPortrait()`
+
 ### 设备属性
 > 除了MHPluginSDK提供的一些设备属性，插件还可以通过getDevicePropertyFromMemCache这个接口获取一些额外的设备属性，包括：
 
