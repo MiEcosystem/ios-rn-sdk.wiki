@@ -52,7 +52,11 @@
 > 4. 重启电脑
 
 ### 扩展程序中应该怎样加载本地图片资源？
-> 扩展程序在本地调试时是从服务器实时获取图片资源，地址是"http"开头的网络地址；而在上线后（或白名单测试时），则会被下载到手机上，此时图片地址为本地路径。扩展程序SDK通过MHPluginSDK.basePath自动做两者的适配。扩展程序代码通过 this.props.app.sourceOfImage 或 this.props.app.pathForResource 方法来获得适配好的 source 或路径，用于 Image 控件的加载。如果想要使用 require 的方式用相对路径来加载图片资源，由于 require 只支持常量字符串，需要使用 MHPluginSDK.devMode 来判断当前是否处于调试模式下，然后做区分。调试模式下，图片资源存储在扩展程序根目录的Resources目录下，相对路径一般为"../Resources/xxx.png"；而线上模式下，图片资源与jsbundle在同一目录下，相对路径一般为"./xxx.png"
+> 扩展程序在本地调试时是从服务器实时获取图片资源，地址是"http"开头的网络地址；而在上线后（或白名单测试时），则会被下载到手机上，此时图片地址为本地路径。扩展程序SDK通过 MHPluginSDK.basePath 自动做两者的适配。
+
+> 同时，若使用该 SDK 提供的脚本自动创建初始扩展程序，默认的 index.ios.js 中，我们加入了 sourceOfImage() 与 pathForResource() 两个便捷方法，开发者可在其他子 Component 中，通过 this.props.app.sourceOfImage 或 this.props.app.pathForResource 方法来获得适配好的 source 或路径，用于 Image 控件的加载。
+
+> 如果想要使用 require 的方式用相对路径来加载图片资源，由于 require 只支持常量字符串，需要使用 MHPluginSDK.devMode 来判断当前是否处于调试模式下，然后做区分。调试模式下，图片资源存储在扩展程序根目录的Resources目录下，相对路径一般为"../Resources/xxx.png"；而线上模式下，图片资源与jsbundle在同一目录下，相对路径一般为"./xxx.png"
 
 ### RNChart怎样使用
 > SDK中集成了0.1.4和1.0.6beta（纯js）两个版本的RNChart库，使用方法不同，请参见library文档的部分
